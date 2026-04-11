@@ -3,25 +3,40 @@ import Head from 'next/head';
 import BankingLayout from '../../components/BankingLayout';
 import { FormGroup, Label, Input, Alert } from '../../components/FormComponents';
 
-const txns = [
-  { id: 'TXN10021', date: '11-04-2026', desc: 'Cash Deposit',     type: 'Credit', amount: '+₹5,000',  balance: '₹29,500' },
-  { id: 'TXN10019', date: '10-04-2026', desc: 'Fund Transfer Out', type: 'Debit',  amount: '-₹10,000', balance: '₹24,500' },
-  { id: 'TXN10015', date: '09-04-2026', desc: 'ATM Withdrawal',    type: 'Debit',  amount: '-₹2,000',  balance: '₹34,500' },
-  { id: 'TXN10012', date: '08-04-2026', desc: 'Salary Credit',     type: 'Credit', amount: '+₹45,000', balance: '₹36,500' },
-  { id: 'TXN10008', date: '07-04-2026', desc: 'Bill Payment',      type: 'Debit',  amount: '-₹1,200',  balance: '₹-8,500' },
-];
+// const txns = [
+//   { id: 'TXN10021', date: '11-04-2026', desc: 'Cash Deposit',     type: 'Credit', amount: '+₹5,000',  balance: '₹29,500' },
+//   { id: 'TXN10019', date: '10-04-2026', desc: 'Fund Transfer Out', type: 'Debit',  amount: '-₹10,000', balance: '₹24,500' },
+//   { id: 'TXN10015', date: '09-04-2026', desc: 'ATM Withdrawal',    type: 'Debit',  amount: '-₹2,000',  balance: '₹34,500' },
+//   { id: 'TXN10012', date: '08-04-2026', desc: 'Salary Credit',     type: 'Credit', amount: '+₹45,000', balance: '₹36,500' },
+//   { id: 'TXN10008', date: '07-04-2026', desc: 'Bill Payment',      type: 'Debit',  amount: '-₹1,200',  balance: '₹-8,500' },
+// ];
+
+ const txns = statementData.transactions;
 
 export default function MiniStatement() {
   const [accNo, setAccNo] = useState('');
   const [alert, setAlert] = useState(null);
   const [show, setShow] = useState(false);
+  const [statementData, setStatementData] = useState(null);
 
-  function load() {
-    if (!accNo) { setAlert({ type: 'error', msg: '⚠ Please enter an account number.' }); return; }
-    setAlert(null);
-    setShow(true);
-    // BUG: dates shown as DD-MM-YYYY instead of DD/MM/YYYY
+async function load() {
+  if (!accNo.trim()) { setAlert({ type: 'error', msg: '⚠ Please enter an account number.' }); return; }
+  setLoading(true);
+  setAlert(null);
+  setShow(false);
+
+  const { ok, data } = await bankingApi.getStatement(accNo.trim(), 5);
+
+  setLoading(false);
+
+  if (!ok) {
+    setAlert({ type: 'error', msg: `⚠ ${data.message}` });
+    return;
   }
+
+  setStatementData(data.data);
+  setShow(true);
+}
 
   return (
     <>

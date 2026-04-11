@@ -2,28 +2,35 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Link from 'next/link';
+import { bankingApi } from '../../lib/apiClient';
 
 export default function BankingLogin() {
   const router = useRouter();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [alert, setAlert] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  function doLogin() {
-    if (password === '') {
-      setAlert({ type: 'error', msg: '⚠ Password is required.' });
+  async function doLogin() {
+    setLoading(true);
+    setAlert(null);
+
+    const { ok, data } = await bankingApi.login({ username, password });
+
+    setLoading(false);
+
+    if (!ok) {
+      const firstError = data.errors?.[0];
+      setAlert({ type: 'error', msg: firstError ? firstError.message : data.message });
       return;
     }
-    if (username === 'admin' && password === 'admin123') {
-      setAlert({ type: 'success', msg: '✓ Login successful. Redirecting...' });
-      setTimeout(() => router.push('/banking/dashboard'), 1000);
-    } else {
-      if (username !== 'admin') {
-        setAlert({ type: 'error', msg: '⚠ Username not found in system.' });
-      } else {
-        setAlert({ type: 'error', msg: '⚠ Incorrect password for this user.' });
-      }
-    }
+
+    // Store token in sessionStorage
+    sessionStorage.setItem('qalab_token', data.data.token);
+    sessionStorage.setItem('qalab_user', JSON.stringify(data.data.user));
+
+    setAlert({ type: 'success', msg: `✓ ${data.message} Redirecting...` });
+    setTimeout(() => router.push('/banking/dashboard'), 1000);
   }
 
   const alertStyle = {
@@ -68,7 +75,6 @@ export default function BankingLogin() {
             <div style={{ marginBottom: '16px' }}>
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text)', marginBottom: '6px' }}>
                 Username <span style={{ color: 'var(--red)' }}>*</span>
-                <span style={{ display: 'inline-flex', fontSize: '0.68rem', fontWeight: 600, padding: '2px 7px', borderRadius: '4px', background: '#fef9c3', color: '#854d0e', border: '1px solid #fde047', marginLeft: '8px' }}>⚠ Bug</span>
               </label>
               <input
                 id="username" name="username" type="text"
@@ -79,7 +85,6 @@ export default function BankingLogin() {
                 onKeyDown={e => e.key === 'Enter' && doLogin()}
                 style={{ width: '100%', padding: '9px 12px', fontFamily: "'Inter',sans-serif", fontSize: '0.875rem', color: 'var(--text)', border: '1.5px solid var(--border2)', borderRadius: '8px', background: 'var(--white)', outline: 'none' }}
               />
-              <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: '5px' }}>Bug: blank username is accepted without validation.</div>
             </div>
 
             <div style={{ marginBottom: '16px' }}>
@@ -100,8 +105,9 @@ export default function BankingLogin() {
             <button
               id="btn-login" data-testid="btn-login"
               onClick={doLogin}
-              style={{ width: '100%', padding: '10px', fontFamily: "'Inter',sans-serif", fontSize: '0.9rem', fontWeight: 600, background: 'var(--blue)', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', marginTop: '4px' }}
-            >Sign In</button>
+              disabled={loading}
+              style={{ width: '100%', padding: '10px', fontFamily: "'Inter',sans-serif", fontSize: '0.9rem', fontWeight: 600, background: loading ? '#93c5fd' : 'var(--blue)', color: '#fff', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', marginTop: '4px' }}
+            >{loading ? 'Signing in...' : 'Sign In'}</button>
 
             <div style={{ textAlign: 'center', marginTop: '20px', paddingTop: '20px', borderTop: '1px solid var(--border)', fontSize: '0.8rem', color: 'var(--text3)' }}>
               QALab Demo — Banking Domain — <strong>BFSI</strong>

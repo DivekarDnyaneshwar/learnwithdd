@@ -8,14 +8,28 @@ export default function Deposit() {
   const [alert, setAlert] = useState(null);
   const set = k => e => setF({ ...f, [k]: e.target.value });
 
-  function submit() {
-    if (!f.accNo || !f.amount || !f.mode) {
-      setAlert({ type: 'error', msg: '⚠ Please fill in all required fields.' });
-      return;
-    }
-    // BUG: negative amounts accepted
-    setAlert({ type: 'success', msg: `✓ Deposit of ₹${parseFloat(f.amount).toLocaleString('en-IN')} to account ${f.accNo} processed successfully!` });
+async function submit() {
+  setLoading(true);
+  setAlert(null);
+
+  const { ok, data } = await bankingApi.deposit({
+    accountId: f.accNo,
+    amount: f.amount,
+    mode: f.mode,
+    description: f.desc,
+  });
+
+  setLoading(false);
+
+  if (!ok) {
+    const msgs = data.errors?.map(e => e.message).join(' ') || data.message;
+    setAlert({ type: 'error', msg: `⚠ ${msgs}` });
+    return;
   }
+
+  setAlert({ type: 'success', msg: `✓ ${data.message} Transaction ID: ${data.data.transactionId}. New balance: ${data.data.formattedBalance}.` });
+  setF({ accNo: '', amount: '', mode: '', desc: '' });
+}
 
   function reset() { setF({ accNo:'', amount:'', mode:'', desc:'' }); setAlert(null); }
 

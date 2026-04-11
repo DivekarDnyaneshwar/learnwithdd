@@ -8,14 +8,48 @@ export default function DeleteAccount() {
   const [alert, setAlert] = useState(null);
   const set = k => e => setF({ ...f, [k]: e.target.value });
 
-  function deleteAcc() {
-    if (!f.accNo || !f.custId) {
-      setAlert({ type: 'error', msg: '⚠ Please fill in all required fields.' });
-      return;
-    }
-    // BUG: no confirmation dialog before deletion
-    setAlert({ type: 'success', msg: `✓ Account ${f.accNo} has been permanently deleted.` });
+ async function deleteAcc() {
+  if (!f.accNo || !f.custId) {
+    setAlert({ type: 'error', msg: '⚠ Please fill in all required fields.' });
+    return;
   }
+
+  // Verify account belongs to customer first
+  setLoading(true);
+  setAlert(null);
+
+  const { ok: accOk, data: accData } = await bankingApi.getAccount(f.accNo.trim());
+
+  if (!accOk) {
+    setLoading(false);
+    setAlert({ type: 'error', msg: `⚠ ${accData.message}` });
+    return;
+  }
+
+  if (accData.data.customerId !== f.custId.trim().toUpperCase()) {
+    setLoading(false);
+    setAlert({ type: 'error', msg: '⚠ Account does not belong to this Customer ID.' });
+    return;
+  }
+
+  if (accData.data.balance > 0) {
+    setLoading(false);
+    setAlert({ type: 'error', msg: `⚠ Account has balance of ₹${accData.data.balance.toLocaleString('en-IN')}. Withdraw all funds before closing.` });
+    return;
+  }
+
+  const { ok, data } = await bankingApi.closeAccount(f.accNo.trim());
+
+  setLoading(false);
+
+  if (!ok) {
+    const msgs = data.errors?.map(e => e.message).join(' ') || data.message;
+    setAlert({ type: 'error', msg: `⚠ ${msgs}` });
+    return;
+  }
+
+  setAlert({ type: 'success', msg: `✓ ${data.message}` });
+}
 
   return (
     <>

@@ -3,22 +3,43 @@ import { useRouter } from 'next/router';
 import Head from 'next/head';
 import BankingLayout from '../../components/BankingLayout';
 import { FormCard, FormGroup, FormRow, Label, Input, Select, Hint, BtnPrimary, BtnSecondary, Alert } from '../../components/FormComponents';
-
+ import { bankingApi } from '../../lib/apiClient';
 export default function NewCustomer() {
   const router = useRouter();
   const [f, setF] = useState({ custId:'', dob:'', fname:'', lname:'', address:'', city:'', pin:'', mobile:'', gender:'', email:'', password:'' });
   const [alert, setAlert] = useState(null);
-
+  const [loading, setLoading] = useState(false);
   const set = key => e => setF({ ...f, [key]: e.target.value });
 
-  function submit() {
-    if (!f.custId || !f.fname || !f.email) {
-      setAlert({ type: 'error', msg: '⚠ Please fill in all required fields.' });
-      return;
-    }
-    setAlert({ type: 'success', msg: `✓ Customer ${f.custId} registered successfully!` });
-    setTimeout(() => router.push('/banking/new-account'), 1500);
+async function submit() {
+  setLoading(true);
+  setAlert(null);
+
+  const { ok, data } = await bankingApi.createCustomer({
+    customerId: f.custId,
+    firstName: f.fname,
+    lastName: f.lname,
+    dob: f.dob,
+    address: f.address,
+    city: f.city,
+    pin: f.pin,
+    mobile: f.mobile,
+    gender: f.gender,
+    email: f.email,
+    password: f.password,
+  });
+
+  setLoading(false);
+
+  if (!ok) {
+    const msgs = data.errors?.map(e => e.message).join(' ') || data.message;
+    setAlert({ type: 'error', msg: `⚠ ${msgs}` });
+    return;
   }
+
+  setAlert({ type: 'success', msg: `✓ ${data.message}` });
+  setTimeout(() => router.push('/banking/new-account'), 1500);
+}
 
   function reset() {
     setF({ custId:'', dob:'', fname:'', lname:'', address:'', city:'', pin:'', mobile:'', gender:'', email:'', password:'' });

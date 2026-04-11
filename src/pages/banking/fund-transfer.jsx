@@ -8,14 +8,28 @@ export default function FundTransfer() {
   const [alert, setAlert] = useState(null);
   const set = k => e => setF({ ...f, [k]: e.target.value });
 
-  function submit() {
-    if (!f.from || !f.to || !f.amount) {
-      setAlert({ type: 'error', msg: '⚠ Please fill in all required fields.' });
-      return;
-    }
-    // BUG: no validation that 'to' account exists
-    setAlert({ type: 'success', msg: `✓ Transfer of ₹${parseFloat(f.amount).toLocaleString('en-IN')} from ${f.from} to ${f.to} completed!` });
+async function submit() {
+  setLoading(true);
+  setAlert(null);
+
+  const { ok, data } = await bankingApi.transfer({
+    fromAccountId: f.from,
+    toAccountId: f.to,
+    amount: f.amount,
+    description: f.desc,
+  });
+
+  setLoading(false);
+
+  if (!ok) {
+    const msgs = data.errors?.map(e => e.message).join(' ') || data.message;
+    setAlert({ type: 'error', msg: `⚠ ${msgs}` });
+    return;
   }
+
+  setAlert({ type: 'success', msg: `✓ ${data.message}` });
+  setF({ from: '', to: '', amount: '', desc: '' });
+}
 
   function reset() { setF({ from:'', to:'', amount:'', desc:'' }); setAlert(null); }
 

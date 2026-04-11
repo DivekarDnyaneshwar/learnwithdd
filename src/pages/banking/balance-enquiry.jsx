@@ -8,12 +8,32 @@ export default function BalanceEnquiry() {
   const [alert, setAlert] = useState(null);
   const [result, setResult] = useState(null);
 
-  function check() {
-    if (!accNo) { setAlert({ type: 'error', msg: '⚠ Please enter an account number.' }); return; }
-    setAlert(null);
-    // BUG: date format wrong — DD-MM-YYYY instead of DD/MM/YYYY
-    setResult({ acc: accNo, balance: '24,500', holder: 'Amit Sharma', type: 'Savings', date: '11-04-2026' });
+async function check() {
+  if (!accNo.trim()) { setAlert({ type: 'error', msg: '⚠ Please enter an account number.' }); return; }
+  setLoading(true);
+  setAlert(null);
+
+  const { ok, data } = await bankingApi.getAccount(accNo.trim());
+
+  setLoading(false);
+
+  if (!ok) {
+    setAlert({ type: 'error', msg: `⚠ ${data.message}` });
+    setResult(null);
+    return;
   }
+
+  const a = data.data;
+  setResult({
+    acc: a.id,
+    balance: a.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 }),
+    holder: a.customerName,
+    type: a.type.charAt(0).toUpperCase() + a.type.slice(1),
+    date: a.openDate,
+    status: a.status,
+    branchCode: a.branchCode,
+  });
+}
 
   return (
     <>
