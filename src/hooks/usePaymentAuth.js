@@ -1,40 +1,92 @@
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
+// ============================================================
+// Payment Gateway Auth Hook
+// Used by every protected payment page
+// Checks session, verifies token, enforces role permissions
+// SSR-safe — never accesses sessionStorage on server
+// ============================================================
 
-export default function usePaymentAuth() {
+import { useEffect, useState } from 'react';
+import { useRouter }           from 'next/router';
+import { pgCanAccess }         from '../lib/pgPermissions';
+
+export default function usePaymentAuth(requiredPage) {
   const router = useRouter();
-  const [checking, setChecking] = useState(true);
-  const [user, setUser] = useState(null);
+
+  const [checking,     setChecking]     = useState(true);
+  const [user,         setUser]         = useState(null);
+  const [accessDenied, setAccessDenied] = useState(false);
 
   useEffect(() => {
-    const token    = sessionStorage.getItem('pg_token');
-    const userData = sessionStorage.getItem('pg_user');
+    // Guard: never run on server
+    if (typeof window === 'undefined') return;
 
-    if (!token || !userData) {
-      router.replace('/payments/login');
-      return;
+    async function checkAuth() {
+      let token    = null;
+      let userData = null;
+
+      // Safely read from sessionStorage
+      try {
+        token    = sessionStorage.getItem('qalab_pg_token');
+        userData = sessionStorage.getItem('qalab_pg_user');
+      } catch {
+        router.replace('/payment/login');
+        return;
+      }
+
+      // No token — redirect to login
+      if (!token || !userData) {
+        router.replace('/payment/login');
+        return;
+      }
+
+      // Parse user safely
+      let parsedUser = null;
+      try {
+        parsedUser = JSON.parse(userData);
+      } catch {
+        sessionStorage.removeItem('qalab_pg_token');
+        sessionStorage.removeItem('qalab_pg_user');
+        router.replace('/payment/login');
+        return;
+      }
+
+      // Verify token with API
+      try {
+        const res  = await fetch('/api/payment/auth/verify', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ token }),
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          sessionStorage.removeItem('qalab_pg_token');
+          sessionStorage.removeItem('qalab_pg_user');
+          router.replace('/payment/login?reason=session_expired');
+          return;
+        }
+
+        // Update user data from server
+        parsedUser = { ...parsedUser, ...data.data };
+
+      } catch {
+        // Network error — trust local session
+      }
+
+      // Check role permission for this page
+      if (requiredPage && !pgCanAccess(parsedUser.role, requiredPage)) {
+        setAccessDenied(true);
+        setUser(parsedUser);
+        setChecking(false);
+        return;
+      }
+
+      setUser(parsedUser);
+      setChecking(false);
     }
 
-    fetch('/api/payments/auth/verify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-auth-token': token },
-    })
-      .then(r => r.json())
-      .then(data => {
-        if (!data.success) {
-          sessionStorage.removeItem('pg_token');
-          sessionStorage.removeItem('pg_user');
-          router.replace('/payments/login');
-        } else {
-          setUser(JSON.parse(userData));
-          setChecking(false);
-        }
-      })
-      .catch(() => {
-        setUser(JSON.parse(userData));
-        setChecking(false);
-      });
+    checkAuth();
   }, []);
 
-  return { checking, user };
+  return { checking, user, accessDenied };
 }
