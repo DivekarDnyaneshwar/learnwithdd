@@ -37,7 +37,7 @@ const domains = [
     icon: '💳', title: 'Payment Gateway', tag: 'Fintech',
     desc: 'Generate virtual cards, process purchases, validate credit limits, detect failed transactions and initiate refunds.',
     meta: ['Manual testing', 'Selenium ready', 'API testable'],
-    pages: '6 pages · 10 scenarios', path: '/payment/login',
+    pages: '6 pages · 10 scenarios', path: '/payments/login',
   },
 ];
 

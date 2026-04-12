@@ -40,4 +40,6 @@ function methodNotAllowed(res) {
   });
 }
 
+
+
 module.exports = { success, error, notFound, serverError, methodNotAllowed };
