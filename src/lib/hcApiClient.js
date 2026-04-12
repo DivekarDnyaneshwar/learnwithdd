@@ -3,11 +3,22 @@
 // All frontend pages use these functions to call the API
 // ============================================================
 
+// const BASE = '/api/healthcare';
+
+// function getToken() {
+//   if (typeof window === 'undefined') return '';
+//   return sessionStorage.getItem('qalab_hc_token') || '';
+// }
+
 const BASE = '/api/healthcare';
 
 function getToken() {
   if (typeof window === 'undefined') return '';
-  return sessionStorage.getItem('qalab_hc_token') || '';
+  try {
+    return sessionStorage.getItem('qalab_hc_token') || '';
+  } catch {
+    return '';
+  }
 }
 
 async function request(method, path, body = null) {
