@@ -30,3 +30,165 @@ body {
 }
 
 a { text-decoration: none; color: inherit; }
+
+:root {
+  --bg: #f6f8fb;
+  --white: #fff;
+  --text: #111827;
+  --text2: #4b5563;
+  --border: #e5e7eb;
+  --blue: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+}
+
+/* Layout */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #111827;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .logo {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  color: #9ca3af;
+  text-decoration: none;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.sidebar a:hover {
+  color: white;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  height: 56px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.menuBtn {
+  display: none;
+}
+
+/* Content */
+.content {
+  padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -240px;
+    top: 0;
+    height: 100%;
+    transition: 0.3s;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .menuBtn {
+    display: block;
+  }
+}
+/* 
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 235 66% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 235 66% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 235 66% 10%;
+    --primary: 235 66% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 174 100% 27%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 42 100% 50%;
+    --accent-foreground: 235 66% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 235 66% 30%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 235 66% 5%;
+    --foreground: 0 0% 98%;
+    --card: 235 50% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 235 50% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 235 66% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 174 100% 35%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 235 30% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 42 100% 50%;
+    --accent-foreground: 235 66% 10%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 235 30% 20%;
+    --input: 235 30% 20%;
+    --ring: 235 66% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+} */
