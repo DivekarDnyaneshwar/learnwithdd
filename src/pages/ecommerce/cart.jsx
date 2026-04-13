@@ -165,7 +165,7 @@ export default function EcommerceCart() {
 
   return (
     <>
-      <Head><title>QALab — My Cart</title></Head>
+      <Head><title>LearnWithDD — My Cart</title></Head>
       <EcommerceLayout
         requiredPage="cart"
         currentPage="Cart"

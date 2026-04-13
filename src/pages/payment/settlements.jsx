@@ -359,7 +359,7 @@ export default function PaymentSettlements() {
   const [loadingDetail,setLoadingDetail]= useState(false);
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_pg_user');
+    const userData = sessionStorage.getItem('learnwithdd_pg_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -402,7 +402,7 @@ export default function PaymentSettlements() {
 
   return (
     <>
-      <Head><title>QALab — Settlements</title></Head>
+      <Head><title>LearnWithDD — Settlements</title></Head>
       <PaymentLayout
         requiredPage="settlements"
         currentPage="Settlements"

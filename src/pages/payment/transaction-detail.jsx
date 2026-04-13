@@ -71,7 +71,7 @@ export default function TransactionDetail() {
   const [alertType,setAlertType] = useState('success');
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_pg_user');
+    const userData = sessionStorage.getItem('learnwithdd_pg_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -174,7 +174,7 @@ export default function TransactionDetail() {
 
   return (
     <>
-      <Head><title>QALab — {txn.id}</title></Head>
+      <Head><title>LearnWithDD — {txn.id}</title></Head>
       <PaymentLayout
         requiredPage="transaction-detail"
         currentPage={txn.id}

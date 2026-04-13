@@ -109,7 +109,7 @@ export default function BalanceEnquiry() {
   return (
     <>
       <Head>
-        <title>QALab — Balance Enquiry</title>
+        <title>LearnWithDD — Balance Enquiry</title>
       </Head>
 
       <BankingLayout

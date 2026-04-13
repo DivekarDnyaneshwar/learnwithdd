@@ -88,7 +88,7 @@ export default function NewAccount() {
   return (
     <>
       <Head>
-        <title>QALab — New Account</title>
+        <title>LearnWithDD — New Account</title>
       </Head>
 
       <BankingLayout

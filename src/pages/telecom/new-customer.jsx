@@ -57,7 +57,7 @@ export default function NewCustomer() {
 
   return (
     <>
-      <Head><title>QALab — New Telecom Customer</title></Head>
+      <Head><title>LearnWithDD — New Telecom Customer</title></Head>
       <TelecomLayout currentPage="New Customer" title="New Customer Registration" subtitle="Register a new telecom subscriber">
 
         <Alert type="info">ℹ Fill in all required fields to register a new customer.</Alert>

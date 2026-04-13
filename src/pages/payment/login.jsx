@@ -16,7 +16,7 @@ const TEAL = '#0f766e';
 const DEMO_ACCOUNTS = [
   {
     role:         'Admin',
-    email:        'admin@qalab.com',
+    email:        'admin@learnwithdd.com',
     password:     'Admin@123',
     desc:         'Full gateway management access',
     icon:         '👑',
@@ -26,7 +26,7 @@ const DEMO_ACCOUNTS = [
   },
   {
     role:         'Merchant',
-    email:        'merchant@qalab.com',
+    email:        'merchant@learnwithdd.com',
     password:     'Merch@123',
     desc:         'Raj Enterprises — KYC Verified',
     icon:         '🏪',
@@ -36,7 +36,7 @@ const DEMO_ACCOUNTS = [
   },
   {
     role:         'Merchant 2',
-    email:        'merchant2@qalab.com',
+    email:        'merchant2@learnwithdd.com',
     password:     'Merch@123',
     desc:         'Priya Online Store — KYC Pending',
     icon:         '🏪',
@@ -60,7 +60,7 @@ export default function PaymentLogin() {
     if (router.query.reason === 'session_expired') {
       setSessionMsg('Your session has expired. Please log in again.');
     }
-    const token = sessionStorage.getItem('qalab_pg_token');
+    const token = sessionStorage.getItem('learnwithdd_pg_token');
     if (token) router.replace('/payment/dashboard');
   }, [router.query]);
 
@@ -109,8 +109,8 @@ export default function PaymentLogin() {
       return;
     }
 
-    sessionStorage.setItem('qalab_pg_token', data.data.token);
-    sessionStorage.setItem('qalab_pg_user',  JSON.stringify({
+    sessionStorage.setItem('learnwithdd_pg_token', data.data.token);
+    sessionStorage.setItem('learnwithdd_pg_user',  JSON.stringify({
       ...data.data.user,
       kycStatus:    data.data.user.kycStatus,
       businessName: data.data.user.businessName,
@@ -134,7 +134,7 @@ export default function PaymentLogin() {
 
   return (
     <>
-      <Head><title>QALab — Payment Gateway Login</title></Head>
+      <Head><title>LearnWithDD — Payment Gateway Login</title></Head>
       <div style={{
         fontFamily:    "'Inter', sans-serif",
         background:    'var(--bg)',
@@ -175,7 +175,7 @@ export default function PaymentLogin() {
               fontSize:       '0.65rem',
               fontWeight:     500,
             }}>QA</div>
-            QALab
+            LearnWithDD
           </Link>
           <Link href="/" style={{
             fontSize:       '0.82rem',

@@ -65,7 +65,7 @@ export default function Navbar({ domain, domainLabel, currentPage }) {
     <nav style={styles.nav}>
       <Link href="/" style={styles.logoWrap}>
         <div style={styles.logoIcon}>QA</div>
-        QALab
+        LearnWithDD
       </Link>
 
       <div style={styles.sep} />

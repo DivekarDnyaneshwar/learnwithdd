@@ -608,7 +608,7 @@ export default function AdminInventory() {
 
   return (
     <>
-      <Head><title>QALab — Inventory Management</title></Head>
+      <Head><title>LearnWithDD — Inventory Management</title></Head>
       <EcommerceLayout
         requiredPage="admin-inventory"
         currentPage="Inventory"

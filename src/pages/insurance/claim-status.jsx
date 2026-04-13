@@ -50,7 +50,7 @@ export default function ClaimStatus() {
 
   return (
     <>
-      <Head><title>QALab — Claim Status</title></Head>
+      <Head><title>LearnWithDD — Claim Status</title></Head>
       <InsuranceLayout currentPage="Claim Status" title="Claim Status Tracker" subtitle="Track the status of submitted insurance claims">
 
         <div style={{ background: 'var(--green-lt)', border: '1.5px solid #bbf7d0', borderRadius: '10px', padding: '14px 20px', maxWidth: '620px', marginBottom: '20px', fontSize: '0.875rem', color: 'var(--green)', fontWeight: 600 }}>

@@ -18,8 +18,8 @@ export default function useHealthcareAuth(requiredPage) {
       let userData = null;
 
       try {
-        token    = sessionStorage.getItem('qalab_hc_token');
-        userData = sessionStorage.getItem('qalab_hc_user');
+        token    = sessionStorage.getItem('learnwithdd_hc_token');
+        userData = sessionStorage.getItem('learnwithdd_hc_user');
       } catch {
         router.replace('/healthcare/login');
         return;
@@ -51,8 +51,8 @@ export default function useHealthcareAuth(requiredPage) {
         const data = await res.json();
 
         if (!data.success) {
-          sessionStorage.removeItem('qalab_hc_token');
-          sessionStorage.removeItem('qalab_hc_user');
+          sessionStorage.removeItem('learnwithdd_hc_token');
+          sessionStorage.removeItem('learnwithdd_hc_user');
           router.replace('/healthcare/login?reason=session_expired');
           return;
         }

@@ -16,7 +16,7 @@ const INDIGO = '#4f46e5';
 const DEMO_ACCOUNTS = [
   {
     role:     'Admin',
-    email:    'admin@qalab.com',
+    email:    'admin@learnwithdd.com',
     password: 'Admin@123',
     desc:     'Full store management access',
     color:    '#7c3aed',
@@ -24,7 +24,7 @@ const DEMO_ACCOUNTS = [
   },
   {
     role:     'Customer',
-    email:    'customer@qalab.com',
+    email:    'customer@learnwithdd.com',
     password: 'Cust@123',
     desc:     'Browse, cart, checkout, orders',
     color:    INDIGO,
@@ -52,8 +52,8 @@ export default function EcommerceLogin() {
     }
 
     // If already logged in redirect away
-    const token = sessionStorage.getItem('qalab_ec_token');
-    const user  = sessionStorage.getItem('qalab_ec_user');
+    const token = sessionStorage.getItem('learnwithdd_ec_token');
+    const user  = sessionStorage.getItem('learnwithdd_ec_user');
 
     if (token && user) {
       try {
@@ -124,9 +124,9 @@ export default function EcommerceLogin() {
     }
 
     // ── Save session ─────────────────────────────────────
-    sessionStorage.setItem('qalab_ec_token', data.data.token);
+    sessionStorage.setItem('learnwithdd_ec_token', data.data.token);
     sessionStorage.setItem(
-      'qalab_ec_user',
+      'learnwithdd_ec_user',
       JSON.stringify(data.data.user)
     );
 
@@ -154,7 +154,7 @@ export default function EcommerceLogin() {
 
   return (
     <>
-      <Head><title>QALab — E-Commerce Login</title></Head>
+      <Head><title>LearnWithDD — E-Commerce Login</title></Head>
       <div style={{
         fontFamily: "'Inter', sans-serif",
         background: 'var(--bg)',
@@ -195,7 +195,7 @@ export default function EcommerceLogin() {
               fontSize:     '0.65rem',
               fontWeight:   500,
             }}>QA</div>
-            QALab
+            LearnWithDD
           </Link>
           <Link href="/" style={{
             fontSize:       '0.82rem',

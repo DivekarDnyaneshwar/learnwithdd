@@ -70,7 +70,7 @@ export default function SelectPlan() {
 
   return (
     <>
-      <Head><title>QALab — Select Plan</title></Head>
+      <Head><title>LearnWithDD — Select Plan</title></Head>
       <TelecomLayout currentPage="Select Plan" title="Select / Change Plan" subtitle="Assign or update a plan for an existing customer">
 
         <Alert type="info">ℹ Enter a Customer ID to search and update their plan. Try: TEL001, TEL002, TEL003</Alert>

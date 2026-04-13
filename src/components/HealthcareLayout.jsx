@@ -10,7 +10,7 @@ export default function HealthcareLayout({ requiredPage, currentPage, title, sub
   const { checking, user, accessDenied } = useHealthcareAuth(requiredPage);
 
   async function handleLogout() {
-    const token = sessionStorage.getItem('qalab_hc_token');
+    const token = sessionStorage.getItem('learnwithdd_hc_token');
     try {
       await fetch('/api/healthcare/auth/logout', {
         method: 'POST',
@@ -18,8 +18,8 @@ export default function HealthcareLayout({ requiredPage, currentPage, title, sub
         body: JSON.stringify({ token }),
       });
     } catch (e) {}
-    sessionStorage.removeItem('qalab_hc_token');
-    sessionStorage.removeItem('qalab_hc_user');
+    sessionStorage.removeItem('learnwithdd_hc_token');
+    sessionStorage.removeItem('learnwithdd_hc_user');
     router.push('/healthcare/login');
   }
 
@@ -43,7 +43,7 @@ export default function HealthcareLayout({ requiredPage, currentPage, title, sub
         <nav style={{ background: 'var(--white)', borderBottom: '1px solid var(--border)', height: '56px', display: 'flex', alignItems: 'center', padding: '0 24px', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)' }}>
             <div style={{ width: '28px', height: '28px', background: PURPLE, borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '0.65rem', fontWeight: 500 }}>QA</div>
-            QALab — Healthcare
+            LearnWithDD — Healthcare
           </div>
           <button onClick={handleLogout} style={{ fontSize: '0.8rem', fontWeight: 600, padding: '6px 14px', borderRadius: '7px', border: '1px solid var(--border2)', background: 'var(--white)', cursor: 'pointer' }}>Log out</button>
         </nav>
@@ -72,7 +72,7 @@ export default function HealthcareLayout({ requiredPage, currentPage, title, sub
       <nav style={{ background: 'var(--white)', borderBottom: '1px solid var(--border)', height: '56px', display: 'flex', alignItems: 'center', padding: '0 24px', position: 'sticky', top: 0, zIndex: 200 }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)', marginRight: '8px', textDecoration: 'none' }}>
           <div style={{ width: '28px', height: '28px', background: PURPLE, borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: "'JetBrains Mono',monospace", fontSize: '0.65rem', fontWeight: 500 }}>QA</div>
-          QALab
+          LearnWithDD
         </Link>
 
         <div style={{ width: '1px', height: '20px', background: 'var(--border2)', margin: '0 12px' }} />

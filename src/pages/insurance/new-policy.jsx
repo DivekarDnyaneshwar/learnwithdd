@@ -56,7 +56,7 @@ export default function NewPolicy() {
 
   return (
     <>
-      <Head><title>QALab — New Policy</title></Head>
+      <Head><title>LearnWithDD — New Policy</title></Head>
       <InsuranceLayout currentPage="New Policy" title="New Policy Registration" subtitle="Register a new insurance policy for a customer">
 
         <Alert type="info">ℹ Fill in all required fields to register a new insurance policy.</Alert>

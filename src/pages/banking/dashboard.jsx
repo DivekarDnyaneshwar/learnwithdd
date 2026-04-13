@@ -24,7 +24,7 @@ export default function BankingDashboard() {
 
   return (
     <>
-      <Head><title>QALab — Banking Dashboard</title></Head>
+      <Head><title>LearnWithDD — Banking Dashboard</title></Head>
       <BankingLayout currentPage="Dashboard" title="Welcome back, Admin" subtitle="Banking system overview — demo data for testing purposes">
 
         {/* Stats */}

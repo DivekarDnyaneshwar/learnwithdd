@@ -26,7 +26,7 @@ export default function Prescription() {
   });
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_hc_user');
+    const userData = sessionStorage.getItem('learnwithdd_hc_user');
     if (userData) setUser(JSON.parse(userData));
     loadData();
   }, []);
@@ -121,7 +121,7 @@ export default function Prescription() {
 
   return (
     <>
-      <Head><title>QALab — Prescription</title></Head>
+      <Head><title>LearnWithDD — Prescription</title></Head>
       <HealthcareLayout
         requiredPage="prescription"
         currentPage="Prescription"

@@ -80,7 +80,7 @@ export default function OrderConfirmation() {
   return (
     <>
       <Head>
-        <title>QALab — Order Confirmed!</title>
+        <title>LearnWithDD — Order Confirmed!</title>
       </Head>
       <EcommerceLayout
         requiredPage="order-confirmation"

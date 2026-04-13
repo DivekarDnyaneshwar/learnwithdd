@@ -35,7 +35,7 @@ async function submit() {
 
   return (
     <>
-      <Head><title>QALab — Fund Transfer</title></Head>
+      <Head><title>LearnWithDD — Fund Transfer</title></Head>
       <BankingLayout currentPage="Fund Transfer" title="Fund Transfer" subtitle="Transfer funds between two accounts">
         <Alert type="info">ℹ Enter source and destination account numbers with the transfer amount.</Alert>
         {alert && <Alert type={alert.type}>{alert.msg}</Alert>}

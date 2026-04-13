@@ -263,7 +263,7 @@ export default function PaymentRegister() {
 
   return (
     <>
-      <Head><title>QALab — Merchant Registration</title></Head>
+      <Head><title>LearnWithDD — Merchant Registration</title></Head>
       <div style={{
         fontFamily:    "'Inter', sans-serif",
         background:    'var(--bg)',
@@ -303,7 +303,7 @@ export default function PaymentRegister() {
               fontSize:       '0.65rem',
               fontWeight:     500,
             }}>QA</div>
-            QALab
+            LearnWithDD
           </Link>
           <Link href="/payment/login" style={{
             fontSize:       '0.82rem',

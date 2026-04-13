@@ -11,7 +11,7 @@ const ecDb = {
     {
       id: 'USR001',
       fullName: 'Admin User',
-      email: 'admin@qalab.com',
+      email: 'admin@learnwithdd.com',
       password: 'Admin@123',
       mobile: '9800000001',
       role: 'admin',
@@ -26,7 +26,7 @@ const ecDb = {
     {
       id: 'USR002',
       fullName: 'John Customer',
-      email: 'customer@qalab.com',
+      email: 'customer@learnwithdd.com',
       password: 'Cust@123',
       mobile: '9876543210',
       role: 'customer',

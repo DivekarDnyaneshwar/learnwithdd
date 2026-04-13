@@ -831,7 +831,7 @@ export default function PaymentRefunds() {
   const [alertType,     setAlertType]     = useState('success');
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_pg_user');
+    const userData = sessionStorage.getItem('learnwithdd_pg_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -874,7 +874,7 @@ export default function PaymentRefunds() {
 
   return (
     <>
-      <Head><title>QALab — Refunds</title></Head>
+      <Head><title>LearnWithDD — Refunds</title></Head>
       <PaymentLayout
         requiredPage="refunds"
         currentPage="Refunds"

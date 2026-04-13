@@ -7,8 +7,8 @@ export default function useTelecomAuth() {
   const [agent, setAgent] = useState(null);
 
   useEffect(() => {
-    const token = sessionStorage.getItem('qalab_telecom_token');
-    const userData = sessionStorage.getItem('qalab_telecom_user');
+    const token = sessionStorage.getItem('learnwithdd_telecom_token');
+    const userData = sessionStorage.getItem('learnwithdd_telecom_user');
 
     if (!token || !userData) {
       router.replace('/telecom/login');
@@ -24,8 +24,8 @@ export default function useTelecomAuth() {
       .then(r => r.json())
       .then(data => {
         if (!data.success) {
-          sessionStorage.removeItem('qalab_telecom_token');
-          sessionStorage.removeItem('qalab_telecom_user');
+          sessionStorage.removeItem('learnwithdd_telecom_token');
+          sessionStorage.removeItem('learnwithdd_telecom_user');
           router.replace('/telecom/login');
         } else {
           setAgent(JSON.parse(userData));

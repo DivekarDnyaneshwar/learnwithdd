@@ -56,7 +56,7 @@ export default function SubmitClaim() {
 
   return (
     <>
-      <Head><title>QALab — Submit Claim</title></Head>
+      <Head><title>LearnWithDD — Submit Claim</title></Head>
       <InsuranceLayout currentPage="Submit Claim" title="Submit Insurance Claim" subtitle="File a new claim against an active policy">
 
         <Alert type="info">ℹ Enter the policy ID and incident details to submit a claim.</Alert>

@@ -11,7 +11,7 @@ const hcDb = {
     {
       id: 'USR001',
       fullName: 'Super Admin',
-      email: 'super@qalab.com',
+      email: 'super@learnwithdd.com',
       password: 'Super@123',
       mobile: '9800000001',
       role: 'superadmin',
@@ -24,7 +24,7 @@ const hcDb = {
     {
       id: 'USR002',
       fullName: 'Admin User',
-      email: 'admin@qalab.com',
+      email: 'admin@learnwithdd.com',
       password: 'Admin@123',
       mobile: '9800000002',
       role: 'admin',
@@ -37,7 +37,7 @@ const hcDb = {
     {
       id: 'USR003',
       fullName: 'Dr. Priya Sharma',
-      email: 'doctor@qalab.com',
+      email: 'doctor@learnwithdd.com',
       password: 'Doctor@123',
       mobile: '9800000003',
       role: 'doctor',
@@ -50,7 +50,7 @@ const hcDb = {
     {
       id: 'USR004',
       fullName: 'Ravi Kumar',
-      email: 'reception@qalab.com',
+      email: 'reception@learnwithdd.com',
       password: 'Recept@123',
       mobile: '9800000004',
       role: 'receptionist',
@@ -63,7 +63,7 @@ const hcDb = {
     {
       id: 'USR005',
       fullName: 'Amit Patel',
-      email: 'patient@qalab.com',
+      email: 'patient@learnwithdd.com',
       password: 'Patient@123',
       mobile: '9876543210',
       role: 'patient',
@@ -124,7 +124,7 @@ const hcDb = {
       dob: '1995-08-20',
       gender: 'M',
       mobile: '9876543210',
-      email: 'patient@qalab.com',
+      email: 'patient@learnwithdd.com',
       address: '12 Shivaji Nagar, Pune',
       city: 'Pune',
       pin: '411005',

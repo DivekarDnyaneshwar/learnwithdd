@@ -882,7 +882,7 @@ export default function EcommerceReturns() {
   const [alertType,     setAlertType]     = useState('success');
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_ec_user');
+    const userData = sessionStorage.getItem('learnwithdd_ec_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -937,7 +937,7 @@ export default function EcommerceReturns() {
     <>
       <Head>
         <title>
-          QALab — {isAdmin ? 'Manage Returns' : 'My Returns'}
+          LearnWithDD — {isAdmin ? 'Manage Returns' : 'My Returns'}
         </title>
       </Head>
       <EcommerceLayout

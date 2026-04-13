@@ -19,7 +19,7 @@ export default function HealthcareLogin() {
       setSessionMsg('Your session has expired. Please log in again.');
     }
     // If already logged in redirect to dashboard
-    const token = sessionStorage.getItem('qalab_hc_token');
+    const token = sessionStorage.getItem('learnwithdd_hc_token');
     if (token) router.replace('/healthcare/dashboard');
   }, [router.query]);
 
@@ -62,8 +62,8 @@ export default function HealthcareLogin() {
     }
 
     // Save session
-    sessionStorage.setItem('qalab_hc_token', data.data.token);
-    sessionStorage.setItem('qalab_hc_user',  JSON.stringify(data.data.user));
+    sessionStorage.setItem('learnwithdd_hc_token', data.data.token);
+    sessionStorage.setItem('learnwithdd_hc_user',  JSON.stringify(data.data.user));
 
     router.push('/healthcare/dashboard');
   }
@@ -78,13 +78,13 @@ export default function HealthcareLogin() {
 
   return (
     <>
-      <Head><title>QALab — Healthcare Login</title></Head>
+      <Head><title>LearnWithDD — Healthcare Login</title></Head>
       <div style={{ fontFamily: "'Inter',sans-serif", background: 'var(--bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
 
         <nav style={{ background: 'var(--white)', borderBottom: '1px solid var(--border)', height: '56px', display: 'flex', alignItems: 'center', padding: '0 24px', justifyContent: 'space-between' }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)', textDecoration: 'none' }}>
             <div style={{ width: '28px', height: '28px', background: PURPLE, borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: "'JetBrains Mono',monospace", fontSize: '0.65rem', fontWeight: 500 }}>QA</div>
-            QALab
+            LearnWithDD
           </Link>
           <Link href="/" style={{ fontSize: '0.82rem', color: 'var(--text2)', textDecoration: 'none' }}>← Back to portal</Link>
         </nav>
@@ -121,11 +121,11 @@ export default function HealthcareLogin() {
                 <div style={{ fontWeight: 700, color: PURPLE, marginBottom: '8px' }}>Demo Accounts</div>
                 <div style={{ display: 'grid', gap: '4px' }}>
                   {[
-                    ['Super Admin', 'super@qalab.com',     'Super@123'],
-                    ['Admin',       'admin@qalab.com',     'Admin@123'],
-                    ['Doctor',      'doctor@qalab.com',    'Doctor@123'],
-                    ['Receptionist','reception@qalab.com', 'Recept@123'],
-                    ['Patient',     'patient@qalab.com',   'Patient@123'],
+                    ['Super Admin', 'super@learnwithdd.com',     'Super@123'],
+                    ['Admin',       'admin@learnwithdd.com',     'Admin@123'],
+                    ['Doctor',      'doctor@learnwithdd.com',    'Doctor@123'],
+                    ['Receptionist','reception@learnwithdd.com', 'Recept@123'],
+                    ['Patient',     'patient@learnwithdd.com',   'Patient@123'],
                   ].map(([role, email, pass]) => (
                     <div
                       key={role}

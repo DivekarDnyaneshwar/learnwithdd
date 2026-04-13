@@ -101,7 +101,7 @@ export default function Bill() {
 
   return (
     <>
-      <Head><title>QALab — Generate Bill</title></Head>
+      <Head><title>LearnWithDD — Generate Bill</title></Head>
       <TelecomLayout currentPage="Generate Bill" title="Generate Bill" subtitle="Create bills for customer usage in a billing period">
 
         <Alert type="info">ℹ Select a customer and billing period to generate their bill.</Alert>

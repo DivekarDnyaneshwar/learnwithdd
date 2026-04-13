@@ -1,6 +1,6 @@
 // pages/index.jsx
 // ─────────────────────────────────────────────────────────────────────────────
-// QALab — Production Landing Page (same stack as original portal)
+// LearnWithDD — Production Landing Page (same stack as original portal)
 // No external UI libs · Inline styles · Google Sans + Roboto · Next.js Head
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -13,10 +13,10 @@ import Link from 'next/link';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CONFIG = {
-  upiId:        'qalab@upi',
-  merchantName: 'QALab Training',
-  supportEmail: 'support@qalab.in',
-  whatsappGroup:'https://chat.whatsapp.com/qalab-community',
+  upiId:        'learnwithdd@upi',
+  merchantName: 'LearnWithDD Training',
+  supportEmail: 'support@learnwithdd.in',
+  whatsappGroup:'https://chat.whatsapp.com/learnwithdd-community',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -31,8 +31,8 @@ const BATCHES = [
     tagColor: '#1557b0', tagBg: '#e8f0fe',
     title: 'Selenium Java',
     subtitle: 'Automation Testing Bootcamp',
-    desc: 'Master end-to-end automation with Selenium WebDriver + Java. Build POM frameworks, integrate TestNG, and deploy CI/CD pipelines on real QALab apps.',
-    highlights: ['WebDriver + Java Basics', 'TestNG & Assertions', 'Page Object Model', 'Maven + Jenkins CI/CD', 'GitHub Actions', 'Real Project on QALab'],
+    desc: 'Master end-to-end automation with Selenium WebDriver + Java. Build POM frameworks, integrate TestNG, and deploy CI/CD pipelines on real LearnWithDD apps.',
+    highlights: ['WebDriver + Java Basics', 'TestNG & Assertions', 'Page Object Model', 'Maven + Jenkins CI/CD', 'GitHub Actions', 'Real Project on LearnWithDD'],
     duration: '8 Weeks', mode: 'Live + Recorded',
     totalSeats: 20, filledSeats: 14,
     startDate: 'May 5, 2025', schedule: 'Mon · Wed · Fri — 8:00 PM IST',
@@ -97,7 +97,7 @@ const CURRICULUM = {
 
 const TESTIMONIALS = [
   { name: 'Rahul K.',   role: 'Manual QA → SDET @ TCS',           initials: 'RK', quote: 'I was stuck in manual testing for 3 years. The Selenium bootcamp gave me the exact hands-on experience to crack the TCS technical round. The real-world practice domains made all the difference.' },
-  { name: 'Sneha P.',   role: 'Fresher → QA Engineer @ Infosys',  initials: 'SP', quote: 'As a fresher I struggled to get interview calls. QALab\'s API Masterclass helped me build a strong resume with actual projects. The placement team was incredibly supportive throughout the journey.' },
+  { name: 'Sneha P.',   role: 'Fresher → QA Engineer @ Infosys',  initials: 'SP', quote: 'As a fresher I struggled to get interview calls. LearnWithDD\'s API Masterclass helped me build a strong resume with actual projects. The placement team was incredibly supportive throughout the journey.' },
   { name: 'Vikram S.',  role: 'Support → Automation Eng @ Wipro', initials: 'VS', quote: 'Transitioning from IT Support to QA felt impossible until I joined Amit\'s batch. His way of explaining core Java concepts from scratch made learning WebDriver so much easier.' },
   { name: 'Anjali M.', role: 'Career Gap → QA Analyst @ TechM',  initials: 'AM', quote: 'I had a 2-year career gap. The live doubt-clearing sessions and structured curriculum helped me regain confidence. The certificate added real weight to my profile.' },
 ];
@@ -171,7 +171,7 @@ const inputBase = (hasErr) => ({
 // ─────────────────────────────────────────────────────────────────────────────
 
 function Spinner() {
-  return <span style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,.35)', borderTopColor: '#fff', borderRadius: '50%', display: 'inline-block', animation: 'qalab-spin .7s linear infinite' }} />;
+  return <span style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,.35)', borderTopColor: '#fff', borderRadius: '50%', display: 'inline-block', animation: 'learnwithdd-spin .7s linear infinite' }} />;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -359,8 +359,8 @@ function Step2Payment({ batch, form, txnId, onSuccess }) {
     onSuccess(utr);
   };
 
-  const qrUrl  = buildQrUrl(batch.price, `QALab ${batch.title} Batch`);
-  const upiUrl = buildUpiLink(batch.price, `QALab ${batch.title} Batch`);
+  const qrUrl  = buildQrUrl(batch.price, `LearnWithDD ${batch.title} Batch`);
+  const upiUrl = buildUpiLink(batch.price, `LearnWithDD ${batch.title} Batch`);
 
   return (
     <>
@@ -620,7 +620,7 @@ function Navbar({ onEnroll }) {
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{ width: 34, height: 34, background: '#1a73e8', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>🧪</div>
-          <span style={{ fontFamily: FF, fontWeight: 700, fontSize: 20, color: '#202124', letterSpacing: '-0.3px' }}>QALab</span>
+          <span style={{ fontFamily: FF, fontWeight: 700, fontSize: 20, color: '#202124', letterSpacing: '-0.3px' }}>LearnWithDD</span>
         </div>
         <nav className="hide-mobile" style={{ display: 'flex', gap: 4 }}>
           {[['#batches','Live Batches'],['#domains','Practice Portal'],['#why-us','Why Us'],['#curriculum','Curriculum'],['#reviews','Reviews']].map(([href, label]) => (
@@ -647,22 +647,22 @@ function Hero({ onEnroll }) {
   return (
     <section style={{ background: 'linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%)', padding: '80px 24px 72px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
-        <div className="qalab-fadeup" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid #c5d8fb', borderRadius: 20, padding: '6px 16px', marginBottom: 28, boxShadow: '0 1px 4px rgba(26,115,232,.1)' }}>
-          <span style={{ width: 8, height: 8, background: '#188038', borderRadius: '50%', animation: 'qalab-pulse 2s ease infinite', display: 'inline-block' }} />
+        <div className="learnwithdd-fadeup" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid #c5d8fb', borderRadius: 20, padding: '6px 16px', marginBottom: 28, boxShadow: '0 1px 4px rgba(26,115,232,.1)' }}>
+          <span style={{ width: 8, height: 8, background: '#188038', borderRadius: '50%', animation: 'learnwithdd-pulse 2s ease infinite', display: 'inline-block' }} />
           <span style={{ fontFamily: FF, fontSize: 13, fontWeight: 600, color: '#1557b0' }}>Next batches start May 5th · Limited seats</span>
         </div>
 
-        <h1 className="hero-title qalab-fadeup" style={{ fontFamily: FF, fontSize: 48, fontWeight: 700, color: '#202124', lineHeight: 1.15, marginBottom: 20, letterSpacing: '-0.5px' }}>
+        <h1 className="hero-title learnwithdd-fadeup" style={{ fontFamily: FF, fontSize: 48, fontWeight: 700, color: '#202124', lineHeight: 1.15, marginBottom: 20, letterSpacing: '-0.5px' }}>
           Crack top QA roles with{' '}
           <span style={{ color: '#1a73e8' }}>real practice</span>,{' '}
           not just theory.
         </h1>
 
-        <p className="qalab-fadeup" style={{ fontSize: 17, color: '#5f6368', lineHeight: 1.7, maxWidth: 580, margin: '0 auto 36px' }}>
+        <p className="learnwithdd-fadeup" style={{ fontSize: 17, color: '#5f6368', lineHeight: 1.7, maxWidth: 580, margin: '0 auto 36px' }}>
           We train freshers and professionals to master manual and automation testing. Learn from industry leads, practice on 6 real domains, and land your next big career move.
         </p>
 
-        <div className="qalab-fadeup" style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 52 }}>
+        <div className="learnwithdd-fadeup" style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 52 }}>
           <button onClick={() => onEnroll(BATCHES[0])} style={{ ...primaryBtn('#1a73e8'), fontSize: 15, padding: '14px 30px', borderRadius: 10, boxShadow: '0 4px 16px rgba(26,115,232,.35)' }}>
             View Live Batches →
           </button>
@@ -775,7 +775,7 @@ export default function LandingPage() {
   return (
     <>
       <Head>
-        <title>QALab — Professional QA Training | Selenium & API Testing</title>
+        <title>LearnWithDD — Professional QA Training | Selenium & API Testing</title>
         <meta name="description" content="Master manual and automation testing with live batches. Selenium Java, API Testing, CI/CD. 500+ students trained. 95% placement rate." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -783,10 +783,10 @@ export default function LandingPage() {
         <style>{`
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
           body{font-family:Roboto,sans-serif;background:#fff;color:#202124;-webkit-font-smoothing:antialiased}
-          @keyframes qalab-spin{to{transform:rotate(360deg)}}
-          @keyframes qalab-fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes qalab-pulse{0%,100%{opacity:1}50%{opacity:.4}}
-          .qalab-fadeup{animation:qalab-fadeup .5s ease both}
+          @keyframes learnwithdd-spin{to{transform:rotate(360deg)}}
+          @keyframes learnwithdd-fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes learnwithdd-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+          .learnwithdd-fadeup{animation:learnwithdd-fadeup .5s ease both}
           input:focus,select:focus,textarea:focus{border-color:#1a73e8!important;box-shadow:0 0 0 3px rgba(26,115,232,.15)!important}
           @media(max-width:768px){
             .hide-mobile{display:none!important}
@@ -871,7 +871,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <SectionHeading
             badge="Why We're Different"
-            title="Why Choose QALab?"
+            title="Why Choose LearnWithDD?"
             subtitle="We're not a generic coding bootcamp. We are specifically focused on building elite QA Engineers ready for real interviews."
           />
           <div className="why-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
@@ -944,7 +944,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <h2 style={{ fontFamily: FF, fontSize: 32, fontWeight: 700, color: '#fff', marginBottom: 12 }}>Success Stories</h2>
-            <p style={{ fontSize: 16, color: '#94a3b8', lineHeight: 1.65 }}>Join hundreds of learners who have transformed their careers with QALab.</p>
+            <p style={{ fontSize: 16, color: '#94a3b8', lineHeight: 1.65 }}>Join hundreds of learners who have transformed their careers with LearnWithDD.</p>
           </div>
           <div className="testimonial-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
             {TESTIMONIALS.map((t, i) => (
@@ -1038,14 +1038,14 @@ export default function LandingPage() {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                 <div style={{ width: 32, height: 32, background: '#1a73e8', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14 }}>🧪</div>
-                <span style={{ fontFamily: FF, fontWeight: 700, fontSize: 20, color: '#e6edf3' }}>QALab</span>
+                <span style={{ fontFamily: FF, fontWeight: 700, fontSize: 20, color: '#e6edf3' }}>LearnWithDD</span>
               </div>
               <p style={{ fontSize: 13, lineHeight: 1.7, maxWidth: 240 }}>Serious QA training for serious career moves. Master manual and automation testing with industry experts.</p>
             </div>
             {[
               { title: 'Programs', links: [['#batches','Selenium Live Bootcamp'],['#batches','API Testing Masterclass'],['#recordings','Self-Paced Recordings'],['#domains','Practice Portal']] },
               { title: 'Company',  links: [['#why-us','Why Choose Us'],['#curriculum','Curriculum'],['#reviews','Success Stories'],['#','Terms & Privacy']] },
-              { title: 'Support',  links: [[`mailto:${CONFIG.supportEmail}`,'support@qalab.in'],[CONFIG.whatsappGroup,'WhatsApp Community']] },
+              { title: 'Support',  links: [[`mailto:${CONFIG.supportEmail}`,'support@learnwithdd.in'],[CONFIG.whatsappGroup,'WhatsApp Community']] },
             ].map(col => (
               <div key={col.title}>
                 <div style={{ fontFamily: FF, fontWeight: 700, color: '#e6edf3', fontSize: 14, marginBottom: 16 }}>{col.title}</div>
@@ -1063,7 +1063,7 @@ export default function LandingPage() {
             ))}
           </div>
           <div style={{ paddingTop: 24, borderTop: '1px solid #21262d', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, fontSize: 12 }}>
-            <span>&copy; {new Date().getFullYear()} QALab Training. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} LearnWithDD Training. All rights reserved.</span>
             <span>UPI: {CONFIG.upiId} · {CONFIG.merchantName}</span>
           </div>
         </div>

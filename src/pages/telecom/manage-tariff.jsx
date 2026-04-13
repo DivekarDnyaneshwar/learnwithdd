@@ -58,7 +58,7 @@ export default function ManageTariff() {
 
   return (
     <>
-      <Head><title>QALab — Manage Tariff</title></Head>
+      <Head><title>LearnWithDD — Manage Tariff</title></Head>
       <TelecomLayout currentPage="Manage Tariff" title="Manage Tariff Rates" subtitle="Update data, call, and SMS rates per plan">
 
         <Alert type="info">ℹ Edit rates for each plan. Click Edit to modify, then Save to apply changes.</Alert>

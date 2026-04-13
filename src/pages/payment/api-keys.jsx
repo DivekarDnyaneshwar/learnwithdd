@@ -987,7 +987,7 @@ export default function ApiKeys() {
 
   return (
     <>
-      <Head><title>QALab — API Keys</title></Head>
+      <Head><title>LearnWithDD — API Keys</title></Head>
       <PaymentLayout
         requiredPage="api-keys"
         currentPage="API Keys"

@@ -446,7 +446,7 @@ export default function PaymentTransactions() {
   const [page,      setPage]      = useState(1);
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_pg_user');
+    const userData = sessionStorage.getItem('learnwithdd_pg_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -739,7 +739,7 @@ export default function PaymentTransactions() {
   return (
     <>
       <Head>
-        <title>QALab — Transactions</title>
+        <title>LearnWithDD — Transactions</title>
       </Head>
       <PaymentLayout
         requiredPage="transactions"

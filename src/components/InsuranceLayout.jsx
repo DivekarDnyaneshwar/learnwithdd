@@ -26,7 +26,7 @@ export default function InsuranceLayout({ currentPage, title, subtitle, children
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '0.65rem', fontWeight: 500,
           }}>QA</div>
-          QALab
+          LearnWithDD
         </Link>
 
         <div style={{ width: '1px', height: '20px', background: 'var(--border2)', margin: '0 12px' }} />

@@ -543,7 +543,7 @@ export default function FraudAlerts() {
 
   return (
     <>
-      <Head><title>QALab — Fraud Alerts</title></Head>
+      <Head><title>LearnWithDD — Fraud Alerts</title></Head>
       <PaymentLayout
         requiredPage="fraud-alerts"
         currentPage="Fraud Alerts"

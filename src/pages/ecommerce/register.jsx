@@ -201,7 +201,7 @@ export default function EcommerceRegister() {
 
   return (
     <>
-      <Head><title>QALab — Create Account</title></Head>
+      <Head><title>LearnWithDD — Create Account</title></Head>
       <div style={{
         fontFamily:    "'Inter', sans-serif",
         background:    'var(--bg)',
@@ -242,7 +242,7 @@ export default function EcommerceRegister() {
               fontSize:       '0.65rem',
               fontWeight:     500,
             }}>QA</div>
-            QALab
+            LearnWithDD
           </Link>
           <Link href="/ecommerce/login" style={{
             fontSize:       '0.82rem',
@@ -294,7 +294,7 @@ export default function EcommerceRegister() {
                 fontSize: '0.855rem',
                 color:    'var(--text2)',
               }}>
-                Join QALab Store to start shopping
+                Join LearnWithDD Store to start shopping
               </p>
             </div>
 

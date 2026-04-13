@@ -753,7 +753,7 @@ export default function OrderHistory() {
   const [alertType,    setAlertType]    = useState('success');
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_ec_user');
+    const userData = sessionStorage.getItem('learnwithdd_ec_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -818,7 +818,7 @@ export default function OrderHistory() {
     <>
       <Head>
         <title>
-          QALab — {isAdmin ? 'All Orders' : 'My Orders'}
+          LearnWithDD — {isAdmin ? 'All Orders' : 'My Orders'}
         </title>
       </Head>
       <EcommerceLayout

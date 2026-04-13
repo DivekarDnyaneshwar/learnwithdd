@@ -604,7 +604,7 @@ export default function EcommerceProducts() {
   const [page,     setPage]     = useState(1);
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_ec_user');
+    const userData = sessionStorage.getItem('learnwithdd_ec_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -678,7 +678,7 @@ export default function EcommerceProducts() {
   return (
     <>
       <Head>
-        <title>QALab — {isAdmin ? 'Manage Products' : 'Shop'}</title>
+        <title>LearnWithDD — {isAdmin ? 'Manage Products' : 'Shop'}</title>
       </Head>
       <EcommerceLayout
         requiredPage="products"

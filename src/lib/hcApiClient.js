@@ -7,7 +7,7 @@
 
 // function getToken() {
 //   if (typeof window === 'undefined') return '';
-//   return sessionStorage.getItem('qalab_hc_token') || '';
+//   return sessionStorage.getItem('learnwithdd_hc_token') || '';
 // }
 
 const BASE = '/api/healthcare';
@@ -15,7 +15,7 @@ const BASE = '/api/healthcare';
 function getToken() {
   if (typeof window === 'undefined') return '';
   try {
-    return sessionStorage.getItem('qalab_hc_token') || '';
+    return sessionStorage.getItem('learnwithdd_hc_token') || '';
   } catch {
     return '';
   }

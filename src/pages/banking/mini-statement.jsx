@@ -76,7 +76,7 @@ export default function MiniStatement() {
 
   return (
     <>
-      <Head><title>QALab — Mini Statement</title></Head>
+      <Head><title>LearnWithDD — Mini Statement</title></Head>
       <BankingLayout currentPage="Mini Statement" title="Mini Statement" subtitle="View last 5 transactions for any account">
 
         <Alert type="info">ℹ Enter an account number to view the last 5 transactions. Try: ACC10021</Alert>

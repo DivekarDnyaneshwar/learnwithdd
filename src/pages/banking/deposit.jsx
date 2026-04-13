@@ -35,7 +35,7 @@ async function submit() {
 
   return (
     <>
-      <Head><title>QALab — Deposit</title></Head>
+      <Head><title>LearnWithDD — Deposit</title></Head>
       <BankingLayout currentPage="Deposit" title="Deposit Amount" subtitle="Add funds to a customer account">
         <Alert type="info">ℹ Enter a valid account number and amount to process the deposit.</Alert>
         {alert && <Alert type={alert.type}>{alert.msg}</Alert>}

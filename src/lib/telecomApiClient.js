@@ -2,7 +2,7 @@ const BASE = '/api/telecom';
 
 function getToken() {
   if (typeof window === 'undefined') return '';
-  return sessionStorage.getItem('qalab_telecom_token') || '';
+  return sessionStorage.getItem('learnwithdd_telecom_token') || '';
 }
 
 async function request(method, path, body = null) {

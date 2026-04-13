@@ -4,7 +4,7 @@
 
 // src/pages/index.jsx
 // ─────────────────────────────────────────────────────────────────────────────
-// QALab Portal — Production-Ready with Enrollment + UPI Payment Flow
+// LearnWithDD Portal — Production-Ready with Enrollment + UPI Payment Flow
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState, useCallback, useEffect, useRef } from 'react';
@@ -16,9 +16,9 @@ import Link from 'next/link';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CONFIG = {
-  upiId: 'qalab@upi',               // ← your UPI ID
-  merchantName: 'QALab Training',    // ← shown in payment apps
-  supportEmail: 'support@qalab.in',
+  upiId: 'learnwithdd@upi',               // ← your UPI ID
+  merchantName: 'LearnWithDD Training',    // ← shown in payment apps
+  supportEmail: 'support@learnwithdd.in',
   whatsappGroup: 'https://chat.whatsapp.com/your-group-link',
 };
 
@@ -35,8 +35,8 @@ const BATCHES = [
     tagBg: '#e8f0fe',
     title: 'Selenium Java',
     subtitle: 'Automation Testing Bootcamp',
-    desc: 'Master end-to-end automation with Selenium WebDriver + Java. Build POM frameworks, integrate TestNG, and deploy CI/CD pipelines on real QALab apps.',
-    highlights: ['WebDriver + Java Basics', 'TestNG & Assertions', 'Page Object Model', 'Maven + Jenkins CI/CD', 'GitHub Actions', 'Real Project on QALab'],
+    desc: 'Master end-to-end automation with Selenium WebDriver + Java. Build POM frameworks, integrate TestNG, and deploy CI/CD pipelines on real LearnWithDD apps.',
+    highlights: ['WebDriver + Java Basics', 'TestNG & Assertions', 'Page Object Model', 'Maven + Jenkins CI/CD', 'GitHub Actions', 'Real Project on LearnWithDD'],
     duration: '8 Weeks',
     mode: 'Live + Recorded',
     totalSeats: 20,
@@ -103,7 +103,7 @@ const inr   = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 const pctOff = (p, o) => Math.round((1 - p / o) * 100);
 
 function buildUpiDeepLink(batch) {
-  const note = encodeURIComponent(`QALab ${batch.title} Batch`);
+  const note = encodeURIComponent(`LearnWithDD ${batch.title} Batch`);
   return `upi://pay?pa=${CONFIG.upiId}&pn=${encodeURIComponent(CONFIG.merchantName)}&am=${batch.price}&cu=INR&tn=${note}`;
 }
 
@@ -699,7 +699,7 @@ function DomainCard({ domain }) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function Spinner() {
-  return <span style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,.35)', borderTopColor: '#fff', borderRadius: '50%', display: 'inline-block', animation: 'qalab-spin .7s linear infinite' }} />;
+  return <span style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,.35)', borderTopColor: '#fff', borderRadius: '50%', display: 'inline-block', animation: 'learnwithdd-spin .7s linear infinite' }} />;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -724,7 +724,7 @@ export default function Portal() {
   return (
     <>
       <Head>
-        <title>QALab — QA Training Portal</title>
+        <title>LearnWithDD — QA Training Portal</title>
         <meta name="description" content="Practice QA on real-world apps. Enroll in live Selenium Java and API Testing batches." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -732,9 +732,9 @@ export default function Portal() {
         <style>{`
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
           body{font-family:Roboto,sans-serif;background:#f8f9fa;color:#202124;-webkit-font-smoothing:antialiased}
-          @keyframes qalab-spin{to{transform:rotate(360deg)}}
-          @keyframes qalab-fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-          .qalab-fadeup{animation:qalab-fadeup .4s ease both}
+          @keyframes learnwithdd-spin{to{transform:rotate(360deg)}}
+          @keyframes learnwithdd-fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+          .learnwithdd-fadeup{animation:learnwithdd-fadeup .4s ease both}
           input:focus,select:focus,textarea:focus{border-color:#1a73e8!important;box-shadow:0 0 0 3px rgba(26,115,232,.15)!important}
           @media(max-width:768px){
             .hide-mobile{display:none!important}
@@ -763,7 +763,7 @@ export default function Portal() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
             <div style={{ width: 36, height: 36, background: '#1a73e8', color: '#fff', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FF, fontWeight: 700, fontSize: 14 }}>QA</div>
             <div>
-              <div style={{ fontFamily: FF, fontWeight: 700, fontSize: 16, lineHeight: 1 }}>QALab</div>
+              <div style={{ fontFamily: FF, fontWeight: 700, fontSize: 16, lineHeight: 1 }}>LearnWithDD</div>
               <div style={{ fontSize: 11, color: '#80868b', marginTop: 1 }}>QA Training Portal</div>
             </div>
           </div>
@@ -809,13 +809,13 @@ export default function Portal() {
             <div className="section-row" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 24, gap: 14, flexWrap: 'wrap' }}>
               <div>
                 <div style={{ fontFamily: FF, fontSize: 18, fontWeight: 700, color: '#202124', marginBottom: 4 }}>Live Training Batches</div>
-                <div style={{ fontSize: 13, color: '#5f6368' }}>Instructor-led, hands-on practice on real QALab applications</div>
+                <div style={{ fontSize: 13, color: '#5f6368' }}>Instructor-led, hands-on practice on real LearnWithDD applications</div>
               </div>
               <span style={{ fontSize: 12, background: '#fef3e2', color: '#e37400', padding: '6px 14px', borderRadius: 20, fontFamily: FF, fontWeight: 600, flexShrink: 0 }}>🔥 Enrolling Now</span>
             </div>
             <div className="batch-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(460px,1fr))', gap: 20 }}>
               {BATCHES.map((b, i) => (
-                <div key={b.id} className="qalab-fadeup" style={{ animationDelay: `${i * 0.08}s` }}>
+                <div key={b.id} className="learnwithdd-fadeup" style={{ animationDelay: `${i * 0.08}s` }}>
                   <BatchCard batch={b} onEnroll={handleEnroll} />
                 </div>
               ))}
@@ -849,7 +849,7 @@ export default function Portal() {
             ) : (
               <div className="domain-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: 20 }}>
                 {filtered.map((d, i) => (
-                  <div key={d.id} className="qalab-fadeup" style={{ animationDelay: `${i * 0.05 + 0.05}s`, display: 'flex', flexDirection: 'column' }}>
+                  <div key={d.id} className="learnwithdd-fadeup" style={{ animationDelay: `${i * 0.05 + 0.05}s`, display: 'flex', flexDirection: 'column' }}>
                     <DomainCard domain={d} />
                   </div>
                 ))}
@@ -864,7 +864,7 @@ export default function Portal() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <div style={{ width: 28, height: 28, background: '#1a73e8', color: '#fff', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FF, fontWeight: 700, fontSize: 11 }}>QA</div>
               <div>
-                <div style={{ fontFamily: FF, fontWeight: 700, fontSize: 14 }}>QALab</div>
+                <div style={{ fontFamily: FF, fontWeight: 700, fontSize: 14 }}>LearnWithDD</div>
                 <div style={{ fontSize: 12, color: '#80868b' }}>All data is simulated · Safe testing environment</div>
               </div>
             </div>
@@ -1368,7 +1368,7 @@ export default function Portal() {
 //   return (
 //     <>
 //       <Head>
-//         <title>QALab — QA Training Portal</title>
+//         <title>LearnWithDD — QA Training Portal</title>
 //         <meta name="description" content="Practice QA on real-world apps. Enroll in live batches." />
 //         <link rel="preconnect" href="https://fonts.googleapis.com" />
 //         <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
@@ -1381,7 +1381,7 @@ export default function Portal() {
 //           <div style={gs.logoWrap}>
 //             <div style={gs.logoBox}>QA</div>
 //             <div>
-//               <div style={gs.logoName}>QALab</div>
+//               <div style={gs.logoName}>LearnWithDD</div>
 //               <div style={gs.logoSub}>QA Training Portal</div>
 //             </div>
 //           </div>
@@ -1431,7 +1431,7 @@ export default function Portal() {
 //             <div style={gs.sectionHeadRow}>
 //               <div>
 //                 <div style={gs.sectionTitle}>Live Training Batches</div>
-//                 <div style={gs.sectionDesc}>Instructor-led, hands-on practice on QALab applications</div>
+//                 <div style={gs.sectionDesc}>Instructor-led, hands-on practice on LearnWithDD applications</div>
 //               </div>
 //               <span style={gs.newBadge}>🔥 Enrolling Now</span>
 //             </div>
@@ -1487,7 +1487,7 @@ export default function Portal() {
 //             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
 //               <div style={gs.footerIcon}>QA</div>
 //               <div>
-//                 <div style={{ fontWeight: 700, fontSize: 14, fontFamily: 'Google Sans, sans-serif' }}>QALab</div>
+//                 <div style={{ fontWeight: 700, fontSize: 14, fontFamily: 'Google Sans, sans-serif' }}>LearnWithDD</div>
 //                 <div style={{ fontSize: 12, color: '#80868b' }}>All data is simulated · Safe testing environment</div>
 //               </div>
 //             </div>
@@ -1680,10 +1680,10 @@ export default function Portal() {
 // // ─────────────────────────────────────────────────────────
 
 // const CONFIG = {
-//   upiId: "qalab@upi",
-//   merchantName: "QALab Training",
-//   supportEmail: "support@qalab.in",
-//   whatsappGroup: "https://chat.whatsapp.com/qalab-community",
+//   upiId: "learnwithdd@upi",
+//   merchantName: "LearnWithDD Training",
+//   supportEmail: "support@learnwithdd.in",
+//   whatsappGroup: "https://chat.whatsapp.com/learnwithdd-community",
 // };
 
 // // ─────────────────────────────────────────────────────────
@@ -1822,7 +1822,7 @@ export default function Portal() {
 //               <CheckCircle2 className="w-8 h-8" />
 //             </div>
 //             <div>
-//               <h3 className="text-xl font-bold mb-2">Welcome to QALab!</h3>
+//               <h3 className="text-xl font-bold mb-2">Welcome to LearnWithDD!</h3>
 //               <p className="text-muted-foreground">
 //                 Your payment is received. We&apos;ve sent the {isRecording ? "access links" : "batch details"} to your email.
 //               </p>
@@ -1855,7 +1855,7 @@ export default function Portal() {
 //             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
 //               <Terminal className="w-5 h-5 text-white" />
 //             </div>
-//             <span className="font-bold text-xl tracking-tight text-primary">QALab</span>
+//             <span className="font-bold text-xl tracking-tight text-primary">LearnWithDD</span>
 //           </div>
 //           <nav className="hidden md:flex gap-6">
 //             {[
@@ -2088,7 +2088,7 @@ export default function Portal() {
 //                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-400">Test the real deal.</span>
 //                 </h2>
 //                 <p className="text-lg text-slate-300 leading-relaxed">
-//                   The exclusive QALab portal gives you access to 6 fully functional industry domains. Find real bugs,
+//                   The exclusive LearnWithDD portal gives you access to 6 fully functional industry domains. Find real bugs,
 //                   automate complex scenarios, and build a portfolio that actually impresses interviewers.
 //                 </p>
 //                 <div className="grid grid-cols-2 gap-8 pt-6 border-t border-slate-800">
@@ -2125,7 +2125,7 @@ export default function Portal() {
 //         <section id="why-us" className="py-24 bg-white">
 //           <div className="container mx-auto px-4">
 //             <FadeIn className="text-center max-w-2xl mx-auto mb-16">
-//               <h2 className="text-3xl md:text-4xl font-bold mb-4 text-slate-900">Why Choose QALab?</h2>
+//               <h2 className="text-3xl md:text-4xl font-bold mb-4 text-slate-900">Why Choose LearnWithDD?</h2>
 //               <p className="text-lg text-slate-600">We&apos;re not a generic coding bootcamp. We are specifically focused on building elite QA Engineers.</p>
 //             </FadeIn>
 //             <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -2255,12 +2255,12 @@ export default function Portal() {
 //           <div className="container mx-auto px-4 max-w-6xl">
 //             <FadeIn className="text-center mb-16">
 //               <h2 className="text-3xl md:text-4xl font-bold mb-4">Success Stories</h2>
-//               <p className="text-lg text-slate-400">Join hundreds of learners who have transformed their careers with QALab.</p>
+//               <p className="text-lg text-slate-400">Join hundreds of learners who have transformed their careers with LearnWithDD.</p>
 //             </FadeIn>
 //             <div className="grid md:grid-cols-2 gap-6">
 //               {[
 //                 { name: "Rahul K.", role: "Manual QA → SDET @ TCS", initials: "RK", quote: "I was stuck in manual testing for 3 years. The Selenium bootcamp gave me the exact hands-on experience I needed to crack the TCS technical round. The real-world practice domains made all the difference." },
-//                 { name: "Sneha P.", role: "Fresher → QA Engineer @ Infosys", initials: "SP", quote: "As a fresher, I struggled to get interview calls. QALab's API Masterclass helped me build a strong resume with actual projects. The placement assistance team was incredibly supportive throughout." },
+//                 { name: "Sneha P.", role: "Fresher → QA Engineer @ Infosys", initials: "SP", quote: "As a fresher, I struggled to get interview calls. LearnWithDD's API Masterclass helped me build a strong resume with actual projects. The placement assistance team was incredibly supportive throughout." },
 //                 { name: "Vikram S.", role: "Support → Automation Eng @ Wipro", initials: "VS", quote: "Transitioning from IT Support to QA felt impossible until I joined Amit's batch. His way of explaining core Java concepts from scratch made learning WebDriver so much easier." },
 //                 { name: "Anjali M.", role: "Career Gap → QA Analyst @ TechM", initials: "AM", quote: "I had a 2-year career gap. The live doubt-clearing sessions and structured curriculum helped me regain my confidence. The certificate added weight to my profile." },
 //               ].map((t, i) => (
@@ -2371,7 +2371,7 @@ export default function Portal() {
 //                 <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
 //                   <Terminal className="w-5 h-5 text-white" />
 //                 </div>
-//                 <span className="font-bold text-2xl text-white tracking-tight">QALab</span>
+//                 <span className="font-bold text-2xl text-white tracking-tight">LearnWithDD</span>
 //               </div>
 //               <p className="text-sm leading-relaxed max-w-xs">
 //                 Serious QA training for serious career moves. Master manual and automation testing with industry experts.
@@ -2410,7 +2410,7 @@ export default function Portal() {
 //             </div>
 //           </div>
 //           <div className="pt-8 border-t border-slate-800/50 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-//             <p>&copy; {new Date().getFullYear()} QALab Training. All rights reserved.</p>
+//             <p>&copy; {new Date().getFullYear()} LearnWithDD Training. All rights reserved.</p>
 //             <div className="flex items-center gap-4 text-slate-500">
 //               <span>UPI ID: {CONFIG.upiId}</span>
 //               <span>Merchant: {CONFIG.merchantName}</span>

@@ -46,7 +46,7 @@ export default function TelecomDashboard() {
 
   return (
     <>
-      <Head><title>QALab — Telecom Dashboard</title></Head>
+      <Head><title>LearnWithDD — Telecom Dashboard</title></Head>
       <TelecomLayout currentPage="Dashboard" title="Welcome back, Agent" subtitle="Telecom management system overview">
 
         {/* Stats */}

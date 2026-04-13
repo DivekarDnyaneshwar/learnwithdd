@@ -25,7 +25,7 @@ export default function Billing() {
   });
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_hc_user');
+    const userData = sessionStorage.getItem('learnwithdd_hc_user');
     if (userData) setUser(JSON.parse(userData));
     loadData();
   }, []);
@@ -128,7 +128,7 @@ export default function Billing() {
 
   return (
     <>
-      <Head><title>QALab — Billing</title></Head>
+      <Head><title>LearnWithDD — Billing</title></Head>
       <HealthcareLayout
         requiredPage="billing"
         currentPage="Billing"

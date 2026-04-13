@@ -232,7 +232,7 @@ export default function EcommerceDashboard() {
 
   return (
     <>
-      <Head><title>QALab — E-Commerce Dashboard</title></Head>
+      <Head><title>LearnWithDD — E-Commerce Dashboard</title></Head>
       <EcommerceLayout
         requiredPage="dashboard"
         currentPage="Dashboard"

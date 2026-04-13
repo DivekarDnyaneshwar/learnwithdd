@@ -88,7 +88,7 @@ export default function ProductDetail() {
   const [reviewError,   setReviewError]   = useState('');
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_ec_user');
+    const userData = sessionStorage.getItem('learnwithdd_ec_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -266,7 +266,7 @@ export default function ProductDetail() {
   return (
     <>
       <Head>
-        <title>QALab — {product.name}</title>
+        <title>LearnWithDD — {product.name}</title>
       </Head>
       <EcommerceLayout
         requiredPage="product-detail"

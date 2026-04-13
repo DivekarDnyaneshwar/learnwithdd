@@ -56,7 +56,7 @@ export default function UsageReport() {
 
   return (
     <>
-      <Head><title>QALab — Usage Report</title></Head>
+      <Head><title>LearnWithDD — Usage Report</title></Head>
       <TelecomLayout currentPage="Usage Report" title="Usage Report" subtitle="View data, call and SMS usage for any customer">
 
         <div style={{ background: 'var(--green-lt)', border: '1.5px solid #bbf7d0', borderRadius: '10px', padding: '14px 20px', maxWidth: '720px', marginBottom: '20px', fontSize: '0.875rem', color: 'var(--green)', fontWeight: 600 }}>

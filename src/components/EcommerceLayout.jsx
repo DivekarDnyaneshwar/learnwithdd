@@ -40,11 +40,11 @@ export default function EcommerceLayout({
   // ── Logout handler ─────────────────────────────────────
   async function handleLogout() {
     try {
-      const token = sessionStorage.getItem('qalab_ec_token');
+      const token = sessionStorage.getItem('learnwithdd_ec_token');
       await ecApi.logout({ token });
     } catch {}
-    sessionStorage.removeItem('qalab_ec_token');
-    sessionStorage.removeItem('qalab_ec_user');
+    sessionStorage.removeItem('learnwithdd_ec_token');
+    sessionStorage.removeItem('learnwithdd_ec_user');
     router.push('/ecommerce/login');
   }
 
@@ -120,7 +120,7 @@ export default function EcommerceLayout({
               fontSize:     '0.65rem',
               fontWeight:   500,
             }}>QA</div>
-            QALab — E-Commerce
+            LearnWithDD — E-Commerce
           </div>
           <button
             onClick={handleLogout}
@@ -230,7 +230,7 @@ export default function EcommerceLayout({
             fontSize:     '0.65rem',
             fontWeight:   500,
           }}>QA</div>
-          QALab
+          LearnWithDD
         </Link>
 
         {/* Separator */}

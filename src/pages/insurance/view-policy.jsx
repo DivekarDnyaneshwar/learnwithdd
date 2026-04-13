@@ -37,7 +37,7 @@ export default function ViewPolicy() {
 
   return (
     <>
-      <Head><title>QALab — View Policy</title></Head>
+      <Head><title>LearnWithDD — View Policy</title></Head>
       <InsuranceLayout currentPage="View Policy" title="View Policy Details" subtitle="Search for a policy by Policy ID">
 
         <Alert type="info">ℹ Try: POL10021, POL10020, or POL10019</Alert>

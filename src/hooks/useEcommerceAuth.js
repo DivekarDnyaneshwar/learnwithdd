@@ -26,8 +26,8 @@ export default function useEcommerceAuth(requiredPage) {
 
       // Safely read from sessionStorage
       try {
-        token    = sessionStorage.getItem('qalab_ec_token');
-        userData = sessionStorage.getItem('qalab_ec_user');
+        token    = sessionStorage.getItem('learnwithdd_ec_token');
+        userData = sessionStorage.getItem('learnwithdd_ec_user');
       } catch {
         router.replace('/ecommerce/login');
         return;
@@ -44,8 +44,8 @@ export default function useEcommerceAuth(requiredPage) {
       try {
         parsedUser = JSON.parse(userData);
       } catch {
-        sessionStorage.removeItem('qalab_ec_token');
-        sessionStorage.removeItem('qalab_ec_user');
+        sessionStorage.removeItem('learnwithdd_ec_token');
+        sessionStorage.removeItem('learnwithdd_ec_user');
         router.replace('/ecommerce/login');
         return;
       }
@@ -61,8 +61,8 @@ export default function useEcommerceAuth(requiredPage) {
 
         if (!data.success) {
           // Token invalid or expired
-          sessionStorage.removeItem('qalab_ec_token');
-          sessionStorage.removeItem('qalab_ec_user');
+          sessionStorage.removeItem('learnwithdd_ec_token');
+          sessionStorage.removeItem('learnwithdd_ec_user');
           router.replace('/ecommerce/login?reason=session_expired');
           return;
         }

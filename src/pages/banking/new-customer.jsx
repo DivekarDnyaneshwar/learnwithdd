@@ -48,7 +48,7 @@ async function submit() {
 
   return (
     <>
-      <Head><title>QALab — New Customer</title></Head>
+      <Head><title>LearnWithDD — New Customer</title></Head>
       <BankingLayout currentPage="New Customer" title="New Customer Registration" subtitle="Register a new customer in the banking system">
         <Alert type="info">ℹ Fill in all required fields. Customer ID must be unique across the system.</Alert>
         {alert && <Alert type={alert.type}>{alert.msg}</Alert>}

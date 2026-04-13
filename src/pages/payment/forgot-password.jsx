@@ -150,7 +150,7 @@ export default function PaymentForgotPassword() {
 
   return (
     <>
-      <Head><title>QALab — Forgot Password</title></Head>
+      <Head><title>LearnWithDD — Forgot Password</title></Head>
       <div style={{
         fontFamily:    "'Inter', sans-serif",
         background:    'var(--bg)',
@@ -190,7 +190,7 @@ export default function PaymentForgotPassword() {
               fontSize:       '0.65rem',
               fontWeight:     500,
             }}>QA</div>
-            QALab
+            LearnWithDD
           </Link>
           <Link href="/payment/login" style={{
             fontSize:       '0.82rem',

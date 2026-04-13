@@ -187,7 +187,7 @@ export default function PaymentDashboard() {
   const [period,        setPeriod]        = useState('30d');
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_pg_user');
+    const userData = sessionStorage.getItem('learnwithdd_pg_user');
     if (userData) {
       try { setUser(JSON.parse(userData)); } catch {}
     }
@@ -274,7 +274,7 @@ export default function PaymentDashboard() {
     <>
       <Head>
         <title>
-          QALab — {isAdmin ? 'Gateway Dashboard' : 'Merchant Dashboard'}
+          LearnWithDD — {isAdmin ? 'Gateway Dashboard' : 'Merchant Dashboard'}
         </title>
       </Head>
       <PaymentLayout

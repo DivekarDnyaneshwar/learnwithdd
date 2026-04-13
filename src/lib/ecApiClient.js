@@ -10,7 +10,7 @@ const BASE = '/api/ecommerce';
 function getToken() {
   if (typeof window === 'undefined') return '';
   try {
-    return sessionStorage.getItem('qalab_ec_token') || '';
+    return sessionStorage.getItem('learnwithdd_ec_token') || '';
   } catch {
     return '';
   }

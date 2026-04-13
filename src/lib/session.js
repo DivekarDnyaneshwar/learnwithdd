@@ -36,5 +36,5 @@ export function getTokenFromCookie(cookieHeader) {
     acc[k] = v;
     return acc;
   }, {});
-  return cookies['qalab_telecom_token'] || null;
+  return cookies['learnwithdd_telecom_token'] || null;
 }

@@ -21,7 +21,7 @@ export default function BookAppointment() {
   const [user, setUser]             = useState(null);
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_hc_user');
+    const userData = sessionStorage.getItem('learnwithdd_hc_user');
     if (userData) setUser(JSON.parse(userData));
     loadData();
   }, []);
@@ -114,7 +114,7 @@ export default function BookAppointment() {
 
   return (
     <>
-      <Head><title>QALab — Book Appointment</title></Head>
+      <Head><title>LearnWithDD — Book Appointment</title></Head>
       <HealthcareLayout
         requiredPage="book-appointment"
         currentPage="Book Appointment"

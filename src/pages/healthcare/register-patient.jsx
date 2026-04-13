@@ -89,7 +89,7 @@ export default function RegisterPatient() {
 
   return (
     <>
-      <Head><title>QALab — Register Patient</title></Head>
+      <Head><title>LearnWithDD — Register Patient</title></Head>
       <HealthcareLayout
         requiredPage="register-patient"
         currentPage="Register Patient"

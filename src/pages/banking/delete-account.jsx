@@ -53,7 +53,7 @@ export default function DeleteAccount() {
 
   return (
     <>
-      <Head><title>QALab — Delete Account</title></Head>
+      <Head><title>LearnWithDD — Delete Account</title></Head>
       <BankingLayout currentPage="Delete Account" title="Delete Account" subtitle="Permanently remove an account from the system">
 
         <div style={{ background: 'var(--green-lt)', border: '1.5px solid #bbf7d0', borderRadius: '10px', padding: '14px 20px', maxWidth: '480px', marginBottom: '20px', fontSize: '0.875rem', color: 'var(--green)', fontWeight: 600 }}>

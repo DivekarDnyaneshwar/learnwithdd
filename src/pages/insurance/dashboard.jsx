@@ -30,7 +30,7 @@ export default function InsuranceDashboard() {
 
   return (
     <>
-      <Head><title>QALab — Insurance Dashboard</title></Head>
+      <Head><title>LearnWithDD — Insurance Dashboard</title></Head>
       <InsuranceLayout currentPage="Dashboard" title="Welcome back, Agent" subtitle="Insurance system overview — demo data for testing purposes">
 
         {/* Stats */}

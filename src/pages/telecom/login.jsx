@@ -27,8 +27,8 @@ export default function TelecomLogin() {
       return;
     }
 
-    sessionStorage.setItem('qalab_telecom_token', data.data.token);
-    sessionStorage.setItem('qalab_telecom_user', JSON.stringify(data.data.user));
+    sessionStorage.setItem('learnwithdd_telecom_token', data.data.token);
+    sessionStorage.setItem('learnwithdd_telecom_user', JSON.stringify(data.data.user));
 
     setAlert({ type: 'success', msg: '✓ Login successful. Redirecting...' });
     setTimeout(() => router.push('/telecom/dashboard'), 1000);
@@ -41,13 +41,13 @@ export default function TelecomLogin() {
 
   return (
     <>
-      <Head><title>QALab — Telecom Login</title></Head>
+      <Head><title>LearnWithDD — Telecom Login</title></Head>
       <div style={{ fontFamily: "'Inter',sans-serif", background: 'var(--bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
 
         <nav style={{ background: 'var(--white)', borderBottom: '1px solid var(--border)', height: '56px', display: 'flex', alignItems: 'center', padding: '0 24px', justifyContent: 'space-between' }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)', textDecoration: 'none' }}>
             <div style={{ width: '28px', height: '28px', background: TEAL, borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: "'JetBrains Mono',monospace", fontSize: '0.65rem', fontWeight: 500 }}>QA</div>
-            QALab
+            LearnWithDD
           </Link>
           <Link href="/" style={{ fontSize: '0.82rem', color: 'var(--text2)', textDecoration: 'none' }}>← Back to portal</Link>
         </nav>
@@ -108,7 +108,7 @@ export default function TelecomLogin() {
             >{loading ? 'Signing in...' : 'Sign In'}</button>
 
             <div style={{ textAlign: 'center', marginTop: '20px', paddingTop: '20px', borderTop: '1px solid var(--border)', fontSize: '0.8rem', color: 'var(--text3)' }}>
-              QALab Demo — Telecom Domain
+              LearnWithDD Demo — Telecom Domain
             </div>
           </div>
         </div>

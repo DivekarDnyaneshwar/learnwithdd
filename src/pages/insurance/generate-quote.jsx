@@ -92,7 +92,7 @@ export default function GenerateQuote() {
 
   return (
     <>
-      <Head><title>QALab — Generate Quote</title></Head>
+      <Head><title>LearnWithDD — Generate Quote</title></Head>
       <InsuranceLayout currentPage="Generate Quote" title="Generate Insurance Quote" subtitle="Calculate premium based on customer details and coverage">
 
         <Alert type="info">ℹ Fill in customer details to generate an accurate insurance quote.</Alert>

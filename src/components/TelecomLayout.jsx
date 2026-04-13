@@ -10,14 +10,14 @@ export default function TelecomLayout({ currentPage, title, subtitle, children }
   const { checking, agent } = useTelecomAuth();
 
   async function handleLogout() {
-    const token = sessionStorage.getItem('qalab_telecom_token');
+    const token = sessionStorage.getItem('learnwithdd_telecom_token');
     await fetch('/api/telecom/auth/logout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token }),
     });
-    sessionStorage.removeItem('qalab_telecom_token');
-    sessionStorage.removeItem('qalab_telecom_user');
+    sessionStorage.removeItem('learnwithdd_telecom_token');
+    sessionStorage.removeItem('learnwithdd_telecom_user');
     router.push('/telecom/login');
   }
 
@@ -55,7 +55,7 @@ export default function TelecomLayout({ currentPage, title, subtitle, children }
             justifyContent: 'center', color: '#fff',
             fontFamily: "'JetBrains Mono',monospace", fontSize: '0.65rem', fontWeight: 500,
           }}>QA</div>
-          QALab
+          LearnWithDD
         </Link>
 
         <div style={{ width: '1px', height: '20px', background: 'var(--border2)', margin: '0 12px' }} />

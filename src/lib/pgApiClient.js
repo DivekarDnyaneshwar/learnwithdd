@@ -10,7 +10,7 @@ const BASE = '/api/payment';
 function getToken() {
   if (typeof window === 'undefined') return '';
   try {
-    return sessionStorage.getItem('qalab_pg_token') || '';
+    return sessionStorage.getItem('learnwithdd_pg_token') || '';
   } catch {
     return '';
   }

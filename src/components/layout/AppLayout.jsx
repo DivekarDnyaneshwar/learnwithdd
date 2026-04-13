@@ -8,7 +8,7 @@ export default function AppLayout({ children }) {
     <div className="app">
       {/* Sidebar */}
       <aside className={`sidebar ${open ? 'open' : ''}`}>
-        <div className="logo">QALab</div>
+        <div className="logo">LearnWithDD</div>
 
         <nav>
           <Link href="/dashboard">Dashboard</Link>

@@ -26,7 +26,7 @@ export default function MedicalRecords() {
   });
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_hc_user');
+    const userData = sessionStorage.getItem('learnwithdd_hc_user');
     if (userData) {
       const u = JSON.parse(userData);
       setUser(u);
@@ -135,7 +135,7 @@ export default function MedicalRecords() {
 
   return (
     <>
-      <Head><title>QALab — Medical Records</title></Head>
+      <Head><title>LearnWithDD — Medical Records</title></Head>
       <HealthcareLayout
         requiredPage="medical-records"
         currentPage="Medical Records"

@@ -36,11 +36,11 @@ export default function PaymentLayout({
 
   async function handleLogout() {
     try {
-      const token = sessionStorage.getItem('qalab_pg_token');
+      const token = sessionStorage.getItem('learnwithdd_pg_token');
       await pgApi.logout({ token });
     } catch {}
-    sessionStorage.removeItem('qalab_pg_token');
-    sessionStorage.removeItem('qalab_pg_user');
+    sessionStorage.removeItem('learnwithdd_pg_token');
+    sessionStorage.removeItem('learnwithdd_pg_user');
     router.push('/payment/login');
   }
 
@@ -109,7 +109,7 @@ export default function PaymentLayout({
               fontSize:       '0.65rem',
               fontWeight:     500,
             }}>QA</div>
-            QALab — Payment
+            LearnWithDD — Payment
           </div>
           <button
             onClick={handleLogout}
@@ -219,7 +219,7 @@ export default function PaymentLayout({
           }}>
             QA
           </div>
-          QALab
+          LearnWithDD
         </Link>
 
         {/* Separator */}

@@ -35,7 +35,7 @@ async function submit() {
 
   return (
     <>
-      <Head><title>QALab — Withdrawal</title></Head>
+      <Head><title>LearnWithDD — Withdrawal</title></Head>
       <BankingLayout currentPage="Withdrawal" title="Withdrawal" subtitle="Withdraw funds from a customer account">
         <Alert type="info">ℹ Enter a valid account number and withdrawal amount.</Alert>
         {alert && <Alert type={alert.type}>{alert.msg}</Alert>}

@@ -55,7 +55,7 @@ export default function EcommerceCheckout() {
   const [useDefault,  setUseDefault]  = useState(true);
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_ec_user');
+    const userData = sessionStorage.getItem('learnwithdd_ec_user');
     if (userData) {
       try {
         const u = JSON.parse(userData);
@@ -69,7 +69,7 @@ export default function EcommerceCheckout() {
   useEffect(() => {
     if (!user) return;
     if (useDefault) {
-      const userData = sessionStorage.getItem('qalab_ec_user');
+      const userData = sessionStorage.getItem('learnwithdd_ec_user');
       if (userData) {
         try {
           const u       = JSON.parse(userData);
@@ -253,7 +253,7 @@ export default function EcommerceCheckout() {
 
   return (
     <>
-      <Head><title>QALab — Checkout</title></Head>
+      <Head><title>LearnWithDD — Checkout</title></Head>
       <EcommerceLayout
         requiredPage="checkout"
         currentPage="Checkout"

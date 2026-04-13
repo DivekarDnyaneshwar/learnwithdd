@@ -13,7 +13,7 @@ export default function HealthcareDashboard() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const userData = sessionStorage.getItem('qalab_hc_user');
+    const userData = sessionStorage.getItem('learnwithdd_hc_user');
     if (userData) setUser(JSON.parse(userData));
     fetchStats();
   }, []);
@@ -71,7 +71,7 @@ export default function HealthcareDashboard() {
 
   return (
     <>
-      <Head><title>QALab — Healthcare Dashboard</title></Head>
+      <Head><title>LearnWithDD — Healthcare Dashboard</title></Head>
       <HealthcareLayout
         requiredPage="dashboard"
         currentPage="Dashboard"

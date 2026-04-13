@@ -26,8 +26,8 @@ export default function usePaymentAuth(requiredPage) {
 
       // Safely read from sessionStorage
       try {
-        token    = sessionStorage.getItem('qalab_pg_token');
-        userData = sessionStorage.getItem('qalab_pg_user');
+        token    = sessionStorage.getItem('learnwithdd_pg_token');
+        userData = sessionStorage.getItem('learnwithdd_pg_user');
       } catch {
         router.replace('/payment/login');
         return;
@@ -44,8 +44,8 @@ export default function usePaymentAuth(requiredPage) {
       try {
         parsedUser = JSON.parse(userData);
       } catch {
-        sessionStorage.removeItem('qalab_pg_token');
-        sessionStorage.removeItem('qalab_pg_user');
+        sessionStorage.removeItem('learnwithdd_pg_token');
+        sessionStorage.removeItem('learnwithdd_pg_user');
         router.replace('/payment/login');
         return;
       }
@@ -60,8 +60,8 @@ export default function usePaymentAuth(requiredPage) {
         const data = await res.json();
 
         if (!data.success) {
-          sessionStorage.removeItem('qalab_pg_token');
-          sessionStorage.removeItem('qalab_pg_user');
+          sessionStorage.removeItem('learnwithdd_pg_token');
+          sessionStorage.removeItem('learnwithdd_pg_user');
           router.replace('/payment/login?reason=session_expired');
           return;
         }
